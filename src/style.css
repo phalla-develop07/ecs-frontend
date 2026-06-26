@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  background-color: #F6F6F1;
+  color: #15181A;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fraunces', serif;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #E2622B;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- Signature element: the shelf-tag ----
+   A notched ticket shape used for prices and category pills,
+   echoing physical price tags on a shelf. The notch is a circular
+   "punch hole" cut from the left edge using a radial mask. */
+.tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.3rem 0.75rem 0.3rem 1.1rem;
+  -webkit-mask-image: radial-gradient(circle 3.5px at 7px 50%, transparent 3.5px, black 3.6px);
+  mask-image: radial-gradient(circle 3.5px at 7px 50%, transparent 3.5px, black 3.6px);
+}
+
+.tag-price {
+  background-color: #15181A;
+  color: #F6F6F1;
+  font-size: 0.95rem;
+}
+
+.tag-sale {
+  background-color: #E2622B;
+  color: #FFFFFF;
+}
+
+.tag-outline {
+  background-color: transparent;
+  color: #15181A;
+  border: 1.5px solid #15181A;
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding: 0.3rem 0.75rem;
+}
+
+.tag-outline.active {
+  background-color: #1F4D3D;
+  border-color: #1F4D3D;
+  color: #fff;
+}
+
+/* Custom scrollbar for the cart drawer / filter rails */
+.thin-scroll::-webkit-scrollbar { width: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #E1E1D6; border-radius: 999px; }
+
+.btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 4px;
+  transition: transform 120ms ease, background-color 120ms ease, opacity 120ms ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background-color: #1F4D3D;
+  color: #fff;
+}
+.btn-primary:hover { background-color: #2E6E58; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-accent {
+  background-color: #E2622B;
+  color: #fff;
+}
+.btn-accent:hover { background-color: #B94B1E; }
+.btn-accent:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  background-color: transparent;
+  color: #15181A;
+  border: 1.5px solid #E1E1D6;
+}
+.btn-ghost:hover { border-color: #15181A; }
+
+.field {
+  width: 100%;
+  border: 1.5px solid #E1E1D6;
+  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+  background-color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+}
+.field:focus { border-color: #1F4D3D; }
+.label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #787F75;
+}
