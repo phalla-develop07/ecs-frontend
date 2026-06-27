@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '../stores/cart'
 import { useToastStore } from '../stores/toast'
+import { useAuthStore } from '../stores/auth'
 import { createOrder } from '../services/orders'
 import { extractErrorMessage } from '../services/api'
 import { formatPrice } from '../utils/format'
@@ -11,8 +12,13 @@ import EmptyState from '../components/EmptyState.vue'
 const cart = useCartStore()
 const toast = useToastStore()
 const router = useRouter()
+const auth = useAuthStore()
 
-const address = ref({ line1: '', city: '', state: '', zip: '', country: '' })
+// Flat fields matching the orders table columns directly — no nested
+// address object. Pre-fill from the account profile where we can.
+const name = ref(auth.user?.name || '')
+const address = ref('')
+const phone = ref(auth.user?.phone || '')
 const paymentMethod = ref('cash_on_delivery')
 const submitting = ref(false)
 const error = ref('')
@@ -22,7 +28,9 @@ async function placeOrder() {
   submitting.value = true
   try {
     const data = await createOrder({
+      name: name.value,
       address: address.value,
+      phone: phone.value,
       payment_method: paymentMethod.value,
     })
     const order = data?.data ?? data
@@ -59,30 +67,17 @@ onMounted(() => {
 
     <div v-else class="grid md:grid-cols-[1fr_280px] gap-10">
       <form @submit.prevent="placeOrder" class="flex flex-col gap-4">
-        <p class="label">Shipping address</p>
         <div>
-          <label class="label" for="line1">Address</label>
-          <input id="line1" v-model="address.line1" required class="field mt-1" />
+          <label class="label" for="name">Full name</label>
+          <input id="name" v-model="name" required class="field mt-1" autocomplete="name" />
         </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="label" for="city">City</label>
-            <input id="city" v-model="address.city" required class="field mt-1" />
-          </div>
-          <div>
-            <label class="label" for="state">State / region</label>
-            <input id="state" v-model="address.state" class="field mt-1" />
-          </div>
+        <div>
+          <label class="label" for="address">Delivery address</label>
+          <textarea id="address" v-model="address" rows="3" required class="field mt-1" autocomplete="street-address"></textarea>
         </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="label" for="zip">Postal code</label>
-            <input id="zip" v-model="address.zip" required class="field mt-1" />
-          </div>
-          <div>
-            <label class="label" for="country">Country</label>
-            <input id="country" v-model="address.country" required class="field mt-1" />
-          </div>
+        <div>
+          <label class="label" for="phone">Phone number</label>
+          <input id="phone" v-model="phone" type="tel" required class="field mt-1" autocomplete="tel" />
         </div>
 
         <p class="label mt-2">Payment method</p>
